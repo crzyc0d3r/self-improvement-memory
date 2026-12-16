@@ -1,7 +1,7 @@
 # Self-Improvement Memory
 
-A runnable local lab for preserving why an agent harness changed, what an edit
-was predicted to fix, and what it actually fixed. The history follows the
+Compare the predicted effect of each agent harness edit with its measured
+outcome. The history follows the
 harness into a new model and benchmark setting so failed predictions remain
 available alongside successful edits.
 
@@ -42,17 +42,7 @@ of a language model.
 | `requirements.txt` | Documents the standard-library-only dependency boundary. |
 | `.gitignore` | Excludes interpreter caches, local environments, data, and generated JSON/logs. |
 
-```mermaid
-flowchart LR
-    P[Propose edit and predicted tasks] --> S[Pending snapshot]
-    S --> E[Deterministic local evaluation]
-    E --> M[Validated attempt with fixed and missed tasks]
-    M --> T[Transfer model and benchmark context]
-    T --> P
-    E --> R[Execution receipts]
-    R --> G[Bounded completion interlock]
-    M --> H[CLI and read-only HTTP preview]
-```
+![Self-Improvement Memory · Architecture and data flow](docs/architecture.svg)
 
 ## Record and gate semantics
 
